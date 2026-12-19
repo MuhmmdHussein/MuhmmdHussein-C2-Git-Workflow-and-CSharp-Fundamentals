@@ -1,5 +1,9 @@
 ﻿using System.Globalization;
 
+
+
+// --- Story 2.1: Application Input, Validation & Summary ---
+
 CultureInfo inv = CultureInfo.InvariantCulture;
 string fmt = "dd/MM/yyyy";
 
@@ -152,6 +156,9 @@ Console.WriteLine($"Age: {age}, Work: {empMonths} months");
 
 
 
+// --- Story 2.2: Installment & DTI Calculation ---
+
+
 
 decimal disposableBefore = income - living - debt;
 decimal currentDti = income > 0m ? (debt / income) * 100m : 0m;
@@ -180,3 +187,43 @@ Console.WriteLine($"New Installment: {installment:F2}");
 Console.WriteLine($"Total Debt After: {totalDebtAfter:F2}");
 Console.WriteLine($"Updated DTI: {updatedDti:F2}%");
 Console.WriteLine($"Remaining Income: {remainingIncome:F2}");
+
+
+
+
+
+// --- Story 2.3: Financing Plans and Comparison ---
+decimal annualRate = rate / 100m;
+decimal flatMonthlyRate = annualRate / 12m;
+
+decimal flatInterest = Math.Round(amount * annualRate * months / 12m, 2, MidpointRounding.AwayFromZero);
+decimal flatTotal = Math.Round(amount + flatInterest, 2, MidpointRounding.AwayFromZero);
+decimal flatInstallment = Math.Round(flatTotal / months, 2, MidpointRounding.AwayFromZero);
+
+decimal reducingBalance = amount;
+decimal reducingInterest = 0m;
+for (int m = 0; m < months; m++)
+{
+    decimal monthInterest = Math.Round(reducingBalance * flatMonthlyRate, 2, MidpointRounding.AwayFromZero);
+    decimal monthPrincipal = installment - monthInterest;
+    reducingInterest += monthInterest;
+    reducingBalance -= monthPrincipal;
+}
+reducingInterest = Math.Round(reducingInterest, 2, MidpointRounding.AwayFromZero);
+decimal reducingTotal = Math.Round(amount + reducingInterest, 2, MidpointRounding.AwayFromZero);
+
+decimal installmentDiff = Math.Abs(flatInstallment - installment);
+decimal interestDiff = Math.Abs(flatInterest - reducingInterest);
+decimal totalDiff = Math.Abs(flatTotal - reducingTotal);
+
+string lowerCostPlan = flatTotal < reducingTotal
+    ? "Flat interest"
+    : reducingTotal < flatTotal
+        ? "Reducing balance"
+        : "Both cost the same";
+
+Console.WriteLine("--- Plan Comparison ---");
+Console.WriteLine($"Flat -> Installment: {flatInstallment.ToString("F2", inv)}, Interest: {flatInterest.ToString("F2", inv)}, Total: {flatTotal.ToString("F2", inv)}");
+Console.WriteLine($"Reducing -> Installment: {installment.ToString("F2", inv)}, Interest: {reducingInterest.ToString("F2", inv)}, Total: {reducingTotal.ToString("F2", inv)}");
+Console.WriteLine($"Difference -> Installment: {installmentDiff.ToString("F2", inv)}, Interest: {interestDiff.ToString("F2", inv)}, Total: {totalDiff.ToString("F2", inv)}");
+Console.WriteLine($"Lower total cost: {lowerCostPlan}");
