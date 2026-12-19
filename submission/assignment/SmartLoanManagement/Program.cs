@@ -146,11 +146,11 @@ if (empMonths < 0)
     empMonths = 0;
 }
 
-Console.WriteLine($"Ref: {refCode}");
-Console.WriteLine($"Name: {name}");
-Console.WriteLine($"ID: {maskedId}");
-Console.WriteLine($"Email: {email} ({provider})");
-Console.WriteLine($"Age: {age}, Work: {empMonths} months");
+//Console.WriteLine($"Ref: {refCode}");
+//Console.WriteLine($"Name: {name}");
+//Console.WriteLine($"ID: {maskedId}");
+//Console.WriteLine($"Email: {email} ({provider})");
+//Console.WriteLine($"Age: {age}, Work: {empMonths} months");
 
 
 
@@ -181,12 +181,12 @@ decimal totalDebtAfter = debt + installment;
 decimal updatedDti = income > 0m ? (totalDebtAfter / income) * 100m : 0m;
 decimal remainingIncome = income - living - totalDebtAfter;
 
-Console.WriteLine($"Disposable Income: {disposableBefore:F2}");
-Console.WriteLine($"Current DTI: {currentDti:F2}%");
-Console.WriteLine($"New Installment: {installment:F2}");
-Console.WriteLine($"Total Debt After: {totalDebtAfter:F2}");
-Console.WriteLine($"Updated DTI: {updatedDti:F2}%");
-Console.WriteLine($"Remaining Income: {remainingIncome:F2}");
+//Console.WriteLine($"Disposable Income: {disposableBefore:F2}");
+//Console.WriteLine($"Current DTI: {currentDti:F2}%");
+//Console.WriteLine($"New Installment: {installment:F2}");
+//Console.WriteLine($"Total Debt After: {totalDebtAfter:F2}");
+//Console.WriteLine($"Updated DTI: {updatedDti:F2}%");
+//Console.WriteLine($"Remaining Income: {remainingIncome:F2}");
 
 
 
@@ -222,11 +222,11 @@ string lowerCostPlan = flatTotal < reducingTotal
         ? "Reducing balance"
         : "Both cost the same";
 
-Console.WriteLine("--- Plan Comparison ---");
-Console.WriteLine($"Flat -> Installment: {flatInstallment.ToString("F2", inv)}, Interest: {flatInterest.ToString("F2", inv)}, Total: {flatTotal.ToString("F2", inv)}");
-Console.WriteLine($"Reducing -> Installment: {installment.ToString("F2", inv)}, Interest: {reducingInterest.ToString("F2", inv)}, Total: {reducingTotal.ToString("F2", inv)}");
-Console.WriteLine($"Difference -> Installment: {installmentDiff.ToString("F2", inv)}, Interest: {interestDiff.ToString("F2", inv)}, Total: {totalDiff.ToString("F2", inv)}");
-Console.WriteLine($"Lower total cost: {lowerCostPlan}");
+//Console.WriteLine("--- Plan Comparison ---");
+//Console.WriteLine($"Flat -> Installment: {flatInstallment.ToString("F2", inv)}, Interest: {flatInterest.ToString("F2", inv)}, Total: {flatTotal.ToString("F2", inv)}");
+//Console.WriteLine($"Reducing -> Installment: {installment.ToString("F2", inv)}, Interest: {reducingInterest.ToString("F2", inv)}, Total: {reducingTotal.ToString("F2", inv)}");
+//Console.WriteLine($"Difference -> Installment: {installmentDiff.ToString("F2", inv)}, Interest: {interestDiff.ToString("F2", inv)}, Total: {totalDiff.ToString("F2", inv)}");
+//Console.WriteLine($"Lower total cost: {lowerCostPlan}");
 
 
 
@@ -283,15 +283,15 @@ string riskLevel = updatedDti <= 20m ? "Low Risk"
     : updatedDti <= 40m ? "High Risk"
     : "Unacceptable Risk";
 
-Console.WriteLine("--- Eligibility & Risk ---");
-Console.WriteLine($"Decision: {(isEligible ? "Approved" : "Rejected")}");
-Console.WriteLine($"Risk Level: {riskLevel}");
-if (!isEligible)
-{
-    Console.WriteLine("Reasons:");
-    Console.Write(reasons.TrimEnd('\n'));
-    Console.WriteLine();
-}
+//Console.WriteLine("--- Eligibility & Risk ---");
+//Console.WriteLine($"Decision: {(isEligible ? "Approved" : "Rejected")}");
+//Console.WriteLine($"Risk Level: {riskLevel}");
+//if (!isEligible)
+//{
+//    Console.WriteLine("Reasons:");
+//    Console.Write(reasons.TrimEnd('\n'));
+//    Console.WriteLine();
+//}
 
 
 
@@ -301,7 +301,7 @@ if (!isEligible)
 // --- Story 2.5: Repayment Schedule ---
 if (isEligible)
 {
-    Console.WriteLine("--- Repayment Schedule ---");
+    //Console.WriteLine("--- Repayment Schedule ---");
     decimal balance = amount;
 
     for (int m = 1; m <= months; m++)
@@ -317,11 +317,100 @@ if (isEligible)
         decimal nextBalance = m == months ? 0m : balance - principal;
 
         string dateText = dueDate.ToString(fmt, inv);
+        //Console.WriteLine(
+        //    $"{m}. {dateText} | Open: {balance.ToString("F2", inv)} | Pay: {payment.ToString("F2", inv)} | " +
+        //    $"Int: {interest.ToString("F2", inv)} | Prin: {principal.ToString("F2", inv)} | Close: {nextBalance.ToString("F2", inv)}"
+        //);
+
+        balance = nextBalance;
+    }
+}
+
+
+// --- Story 2.6: Final Financing Report ---
+DateTime firstPaymentDate = appDate.AddMonths(1);
+DateTime finalPaymentDate = appDate.AddMonths(months);
+
+Console.WriteLine("==============================================================================");
+Console.WriteLine("               SMART LOAN MANAGEMENT SYSTEM - FINANCING REPORT");
+Console.WriteLine("==============================================================================");
+Console.WriteLine($"Customer Reference               : {refCode}");
+Console.WriteLine($"Application Date                 : {appDate.ToString(fmt, inv)}");
+Console.WriteLine("------------------------------------------------------------------------------");
+
+Console.WriteLine("CUSTOMER PROFILE");
+Console.WriteLine($"Full Name                        : {name}");
+Console.WriteLine($"National ID                      : {maskedId}");
+Console.WriteLine($"Email                            : {email}");
+Console.WriteLine($"Email Provider                   : {provider}");
+Console.WriteLine($"Date of Birth                    : {birthDate.ToString(fmt, inv)}");
+Console.WriteLine($"Age                              : {age} years");
+Console.WriteLine($"Employment Start Date            : {empStart.ToString(fmt, inv)}");
+Console.WriteLine($"Employment Duration              : {empMonths} months");
+Console.WriteLine("------------------------------------------------------------------------------");
+
+Console.WriteLine("REQUESTED FINANCING");
+Console.WriteLine($"Financing Amount                 : {amount.ToString("N2", inv)} EGP");
+Console.WriteLine($"Financing Duration               : {months} months");
+Console.WriteLine($"Annual Interest Rate             : {rate.ToString("F2", inv)}%");
+Console.WriteLine("------------------------------------------------------------------------------");
+
+Console.WriteLine("FINANCIAL POSITION");
+Console.WriteLine($"Monthly Net Income               : {income.ToString("N2", inv)} EGP");
+Console.WriteLine($"Monthly Living Expenses          : {living.ToString("N2", inv)} EGP");
+Console.WriteLine($"Existing Monthly Debt Payments   : {debt.ToString("N2", inv)} EGP");
+Console.WriteLine($"Disposable Income Before Financing : {disposableBefore.ToString("N2", inv)} EGP");
+Console.WriteLine($"Current Debt-to-Income Ratio     : {currentDti.ToString("F2", inv)}%");
+Console.WriteLine($"Total Monthly Debt After Financing : {totalDebtAfter.ToString("N2", inv)} EGP");
+Console.WriteLine($"Updated Debt-to-Income Ratio     : {updatedDti.ToString("F2", inv)}%");
+Console.WriteLine($"Remaining Monthly Income         : {remainingIncome.ToString("N2", inv)} EGP");
+Console.WriteLine("------------------------------------------------------------------------------");
+
+Console.WriteLine("FINANCING PLANS COMPARISON");
+Console.WriteLine("EGP                 Flat Interest      Reducing Balance        Difference");
+Console.WriteLine($"Monthly Installment {flatInstallment.ToString("N2", inv),15} {installment.ToString("N2", inv),21} {installmentDiff.ToString("N2", inv),18}");
+Console.WriteLine($"Total Interest      {flatInterest.ToString("N2", inv),15} {reducingInterest.ToString("N2", inv),21} {interestDiff.ToString("N2", inv),18}");
+Console.WriteLine($"Total Repayment     {flatTotal.ToString("N2", inv),15} {reducingTotal.ToString("N2", inv),21} {totalDiff.ToString("N2", inv),18}");
+Console.WriteLine($"Lower Total Cost                 : {lowerCostPlan}");
+Console.WriteLine("------------------------------------------------------------------------------");
+
+Console.WriteLine("RISK AND ELIGIBILITY");
+Console.WriteLine($"Risk Classification              : {riskLevel}");
+Console.WriteLine($"Application Decision             : {(isEligible ? "APPROVED" : "REJECTED")}");
+
+if (isEligible)
+{
+    Console.WriteLine($"First Payment Date               : {firstPaymentDate.ToString(fmt, inv)}");
+    Console.WriteLine($"Final Payment Date               : {finalPaymentDate.ToString(fmt, inv)}");
+    Console.WriteLine("------------------------------------------------------------------------------");
+
+    Console.WriteLine("MONTHLY REPAYMENT SCHEDULE (REDUCING BALANCE, EGP)");
+    Console.WriteLine("No.  Due Date     Opening Balance     Payment    Interest   Principal  Closing Balance");
+
+    decimal balance = amount;
+    for (int m = 1; m <= months; m++)
+    {
+        DateTime dueDate = appDate.AddMonths(m);
+        decimal interest = Math.Round(balance * monthlyRate, 2, MidpointRounding.AwayFromZero);
+
+        decimal payment = m == months
+            ? Math.Round(balance + interest, 2, MidpointRounding.AwayFromZero)
+            : installment;
+
+        decimal principal = payment - interest;
+        decimal nextBalance = m == months ? 0m : balance - principal;
+
+        string dueText = dueDate.ToString(fmt, inv);
         Console.WriteLine(
-            $"{m}. {dateText} | Open: {balance.ToString("F2", inv)} | Pay: {payment.ToString("F2", inv)} | " +
-            $"Int: {interest.ToString("F2", inv)} | Prin: {principal.ToString("F2", inv)} | Close: {nextBalance.ToString("F2", inv)}"
+            $"{m,3}  {dueText,-10} {balance.ToString("N2", inv),15} {payment.ToString("N2", inv),11} " +
+            $"{interest.ToString("N2", inv),11} {principal.ToString("N2", inv),11} {nextBalance.ToString("N2", inv),16}"
         );
 
         balance = nextBalance;
     }
+}
+else
+{
+    Console.WriteLine("Rejection Reasons                :");
+    Console.WriteLine(reasons.Trim());
 }
