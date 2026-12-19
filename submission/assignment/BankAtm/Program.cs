@@ -10,6 +10,25 @@ int notes100 = 30;
 
 
 
+const decimal maxDeposit = 20000;
+decimal openingBalance = 15000;
+decimal balance = openingBalance;
+decimal totalDeposited = 0;
+decimal totalWithdrawn = 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 while (triesLeft > 0)
 {
     Console.Write("PIN: ");
@@ -41,7 +60,6 @@ Console.WriteLine("Logged in.");
 
 
 
-decimal balance = 15000;
 
 while (true)
 {
@@ -60,16 +78,65 @@ while (true)
     }
     else if (choice == "2")
     {
-        Console.Write("Amount: ");
-        if (!decimal.TryParse(Console.ReadLine(), out decimal amt) || amt <= 0)
+        Console.Write("How many banknotes: ");
+        if (!int.TryParse(Console.ReadLine(), out int count) || count <= 0)
         {
-            Console.WriteLine("Invalid amount.");
+            Console.WriteLine("Invalid count.");
             continue;
         }
 
-        balance += amt;
+        decimal accepted = 0;
+        int added200 = 0;
+        int added100 = 0;
+
+        for (int i = 1; i <= count; i++)
+        {
+            Console.Write($"Note {i}: ");
+            string rawNote = (Console.ReadLine() ?? "").Trim();
+
+            if (rawNote == "200")
+            {
+                if (accepted + 200 > maxDeposit)
+                {
+                    Console.WriteLine("Deposit limit reached, stopping.");
+                    break;
+                }
+
+                accepted += 200;
+                added200++;
+            }
+            else if (rawNote == "100")
+            {
+                if (accepted + 100 > maxDeposit)
+                {
+                    Console.WriteLine("Deposit limit reached, stopping.");
+                    break;
+                }
+
+                accepted += 100;
+                added100++;
+            }
+            else
+            {
+                Console.WriteLine("Rejected note.");
+            }
+        }
+
+        if (accepted == 0)
+        {
+            Console.WriteLine("No deposit was made.");
+            continue;
+        }
+
+        balance += accepted;
+        notes200 += added200;
+        notes100 += added100;
+        totalDeposited += accepted;
+
+        Console.WriteLine($"Accepted: {accepted:F2} EGP");
         Console.WriteLine($"Done. Balance: {balance:F2}");
-    }
+    
+}
     else if (choice == "3")
     {
         Console.Write("Amount: ");
@@ -128,17 +195,26 @@ while (true)
         notes100 -= take100;
         dailyWithdrawn += amt;
         balance -= amt;
+        totalWithdrawn += amt;
 
         Console.WriteLine($"Dispensed: {take200} x 200, {take100} x 100");
         Console.WriteLine($"Done. Balance: {balance:F2}");
     }
     else if (choice == "4")
     {
-        Console.WriteLine("Bye.");
+        string status = balance > openingBalance
+            ? "Increased"
+            : balance < openingBalance
+                ? "Decreased"
+                : "Unchanged";
+
+        Console.WriteLine();
+        Console.WriteLine("===== SESSION SUMMARY =====");
+        Console.WriteLine($"Opening balance : {openingBalance:N2} EGP");
+        Console.WriteLine($"Total withdrawn : {totalWithdrawn:N2} EGP");
+        Console.WriteLine($"Total deposited : {totalDeposited:N2} EGP");
+        Console.WriteLine($"Final balance   : {balance:N2} EGP");
+        Console.WriteLine($"Balance status  : {status}");
         break;
-    }
-    else
-    {
-        Console.WriteLine("Bad choice.");
     }
 }
