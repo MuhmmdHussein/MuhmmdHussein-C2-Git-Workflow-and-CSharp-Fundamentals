@@ -292,3 +292,36 @@ if (!isEligible)
     Console.Write(reasons.TrimEnd('\n'));
     Console.WriteLine();
 }
+
+
+
+
+
+
+// --- Story 2.5: Repayment Schedule ---
+if (isEligible)
+{
+    Console.WriteLine("--- Repayment Schedule ---");
+    decimal balance = amount;
+
+    for (int m = 1; m <= months; m++)
+    {
+        DateTime dueDate = appDate.AddMonths(m);
+        decimal interest = Math.Round(balance * monthlyRate, 2, MidpointRounding.AwayFromZero);
+
+        decimal payment = m == months
+            ? Math.Round(balance + interest, 2, MidpointRounding.AwayFromZero)
+            : installment;
+
+        decimal principal = payment - interest;
+        decimal nextBalance = m == months ? 0m : balance - principal;
+
+        string dateText = dueDate.ToString(fmt, inv);
+        Console.WriteLine(
+            $"{m}. {dateText} | Open: {balance.ToString("F2", inv)} | Pay: {payment.ToString("F2", inv)} | " +
+            $"Int: {interest.ToString("F2", inv)} | Prin: {principal.ToString("F2", inv)} | Close: {nextBalance.ToString("F2", inv)}"
+        );
+
+        balance = nextBalance;
+    }
+}
