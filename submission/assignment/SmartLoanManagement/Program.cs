@@ -147,3 +147,36 @@ Console.WriteLine($"Name: {name}");
 Console.WriteLine($"ID: {maskedId}");
 Console.WriteLine($"Email: {email} ({provider})");
 Console.WriteLine($"Age: {age}, Work: {empMonths} months");
+
+
+
+
+
+
+decimal disposableBefore = income - living - debt;
+decimal currentDti = income > 0m ? (debt / income) * 100m : 0m;
+
+decimal monthlyRate = (rate / 100m) / 12m;
+decimal installment;
+if (rate == 0m)
+{
+    installment = amount / months;
+}
+else
+{
+    double baseFactor = 1.0 + (double)monthlyRate;
+    decimal factor = (decimal)Math.Pow(baseFactor, months);
+    installment = amount * (monthlyRate * factor) / (factor - 1m);
+}
+installment = Math.Round(installment, 2, MidpointRounding.AwayFromZero);
+
+decimal totalDebtAfter = debt + installment;
+decimal updatedDti = income > 0m ? (totalDebtAfter / income) * 100m : 0m;
+decimal remainingIncome = income - living - totalDebtAfter;
+
+Console.WriteLine($"Disposable Income: {disposableBefore:F2}");
+Console.WriteLine($"Current DTI: {currentDti:F2}%");
+Console.WriteLine($"New Installment: {installment:F2}");
+Console.WriteLine($"Total Debt After: {totalDebtAfter:F2}");
+Console.WriteLine($"Updated DTI: {updatedDti:F2}%");
+Console.WriteLine($"Remaining Income: {remainingIncome:F2}");
