@@ -1,1 +1,149 @@
-﻿Console.WriteLine("Hello, World!");
+﻿using System.Globalization;
+
+CultureInfo inv = CultureInfo.InvariantCulture;
+string fmt = "dd/MM/yyyy";
+
+string appDateInput = (Console.ReadLine() ?? "").Trim();
+if (!DateTime.TryParseExact(appDateInput, fmt, inv, DateTimeStyles.None, out DateTime appDate))
+{
+    Console.WriteLine("Error: Invalid application date format. Expected dd/MM/yyyy.");
+    return;
+}
+
+string fullNameRaw = (Console.ReadLine() ?? "").Trim();
+string nationalId = (Console.ReadLine() ?? "").Trim();
+string email = (Console.ReadLine() ?? "").Trim().ToLower();
+
+string birthDateInput = (Console.ReadLine() ?? "").Trim();
+if (!DateTime.TryParseExact(birthDateInput, fmt, inv, DateTimeStyles.None, out DateTime birthDate))
+{
+    Console.WriteLine("Error: Invalid date of birth format. Expected dd/MM/yyyy.");
+    return;
+}
+
+string empStartInput = (Console.ReadLine() ?? "").Trim();
+if (!DateTime.TryParseExact(empStartInput, fmt, inv, DateTimeStyles.None, out DateTime empStart))
+{
+    Console.WriteLine("Error: Invalid employment start date format. Expected dd/MM/yyyy.");
+    return;
+}
+
+decimal.TryParse(Console.ReadLine(), NumberStyles.Any, inv, out decimal income);
+decimal.TryParse(Console.ReadLine(), NumberStyles.Any, inv, out decimal living);
+decimal.TryParse(Console.ReadLine(), NumberStyles.Any, inv, out decimal debt);
+decimal.TryParse(Console.ReadLine(), NumberStyles.Any, inv, out decimal amount);
+int.TryParse(Console.ReadLine(), NumberStyles.Any, inv, out int months);
+decimal.TryParse(Console.ReadLine(), NumberStyles.Any, inv, out decimal rate);
+
+bool validId = nationalId.Length == 14;
+if (validId)
+{
+    foreach (char c in nationalId)
+    {
+        if (!char.IsDigit(c))
+        {
+            validId = false;
+            break;
+        }
+    }
+}
+
+if (!validId)
+{
+    Console.WriteLine("Error: National identification number must contain exactly 14 digits.");
+    return;
+}
+
+if (birthDate > appDate)
+{
+    Console.WriteLine("Error: Date of birth cannot be in the future.");
+    return;
+}
+
+if (empStart > appDate)
+{
+    Console.WriteLine("Error: Employment start date cannot be in the future.");
+    return;
+}
+
+if (empStart < birthDate)
+{
+    Console.WriteLine("Error: Employment start date cannot be earlier than the date of birth.");
+    return;
+}
+
+if (income <= 0)
+{
+    Console.WriteLine("Error: Monthly net income must be greater than zero.");
+    return;
+}
+
+if (living < 0)
+{
+    Console.WriteLine("Error: Monthly living expenses cannot be negative.");
+    return;
+}
+
+if (debt < 0)
+{
+    Console.WriteLine("Error: Existing monthly debt payments cannot be negative.");
+    return;
+}
+
+if (amount <= 0)
+{
+    Console.WriteLine("Error: Requested financing amount must be greater than zero.");
+    return;
+}
+
+if (months <= 0)
+{
+    Console.WriteLine("Error: Financing duration must be greater than zero.");
+    return;
+}
+
+if (rate < 0)
+{
+    Console.WriteLine("Error: Annual interest rate cannot be negative.");
+    return;
+}
+
+string[] nameParts = fullNameRaw.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+for (int i = 0; i < nameParts.Length; i++)
+{
+    string word = nameParts[i].ToLower();
+    if (word.Length > 0)
+    {
+        nameParts[i] = char.ToUpper(word[0]) + word[1..];
+    }
+}
+string name = string.Join(" ", nameParts);
+
+int atIndex = email.IndexOf('@');
+string provider = atIndex >= 0 ? email[(atIndex + 1)..] : "";
+
+string last4 = nationalId[^4..];
+string maskedId = "**********" + last4;
+string refCode = $"LN-{appDate:yyyyMMdd}-{last4}";
+
+int age = appDate.Year - birthDate.Year;
+if (appDate.Month < birthDate.Month || (appDate.Month == birthDate.Month && appDate.Day < birthDate.Day))
+{
+    age--;
+}
+
+int empMonths = (appDate.Year - empStart.Year) * 12 + (appDate.Month - empStart.Month);
+if (appDate.Day < empStart.Day)
+{
+    empMonths--;
+}
+if (empMonths < 0)
+{
+    empMonths = 0;
+}
+
+Console.WriteLine($"Ref: {refCode}");
+Console.WriteLine($"Name: {name}");
+Console.WriteLine($"ID: {maskedId}");
+Console.WriteLine($"Email: {email} ({provider})");
+Console.WriteLine($"Age: {age}, Work: {empMonths} months");
