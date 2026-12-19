@@ -227,3 +227,68 @@ Console.WriteLine($"Flat -> Installment: {flatInstallment.ToString("F2", inv)}, 
 Console.WriteLine($"Reducing -> Installment: {installment.ToString("F2", inv)}, Interest: {reducingInterest.ToString("F2", inv)}, Total: {reducingTotal.ToString("F2", inv)}");
 Console.WriteLine($"Difference -> Installment: {installmentDiff.ToString("F2", inv)}, Interest: {interestDiff.ToString("F2", inv)}, Total: {totalDiff.ToString("F2", inv)}");
 Console.WriteLine($"Lower total cost: {lowerCostPlan}");
+
+
+
+
+// --- Story 2.4: Eligibility and Risk ---
+
+bool isEligible = true;
+string reasons = "";
+
+if (age < 21 || age > 60)
+{
+    isEligible = false;
+    reasons += "- Customer age must be between 21 and 60 years.\n";
+}
+
+if (income < 5000m)
+{
+    isEligible = false;
+    reasons += "- Monthly net income must be at least 5,000.00 EGP.\n";
+}
+
+if (empMonths < 6)
+{
+    isEligible = false;
+    reasons += "- Employment duration must be at least 6 completed months.\n";
+}
+
+if (months < 6 || months > 60)
+{
+    isEligible = false;
+    reasons += "- Financing duration must be between 6 and 60 months.\n";
+}
+
+if (amount > 500000m)
+{
+    isEligible = false;
+    reasons += "- Requested financing amount must not exceed 500,000.00 EGP.\n";
+}
+
+if (updatedDti > 40m)
+{
+    isEligible = false;
+    reasons += "- Updated debt-to-income ratio must not exceed 40.00%.\n";
+}
+
+if (remainingIncome < 2000m)
+{
+    isEligible = false;
+    reasons += "- Remaining monthly income must be at least 2,000.00 EGP.\n";
+}
+
+string riskLevel = updatedDti <= 20m ? "Low Risk"
+    : updatedDti <= 30m ? "Medium Risk"
+    : updatedDti <= 40m ? "High Risk"
+    : "Unacceptable Risk";
+
+Console.WriteLine("--- Eligibility & Risk ---");
+Console.WriteLine($"Decision: {(isEligible ? "Approved" : "Rejected")}");
+Console.WriteLine($"Risk Level: {riskLevel}");
+if (!isEligible)
+{
+    Console.WriteLine("Reasons:");
+    Console.Write(reasons.TrimEnd('\n'));
+    Console.WriteLine();
+}
