@@ -83,3 +83,13 @@ if (isValid)
     Console.WriteLine("===== SALES REPORT =====");
     Console.WriteLine($"Employee Name: {employeeName}");
     Console.WriteLine($"Basic Salary: {basicSalary}");
+    Console.WriteLine($"Gross Sales: {grossSales}");
+    Console.WriteLine($"Returned Products: {returnedProducts}");
+    Console.WriteLine($"Net Sales: {netSales}");
+    Console.WriteLine($"Monthly Target: {monthlyTarget}");
+    Console.WriteLine($"Target Achievement: {targetAchievement:F2}%");
+}
+else
+{
+    Console.WriteLine(errorMessage);
+}
