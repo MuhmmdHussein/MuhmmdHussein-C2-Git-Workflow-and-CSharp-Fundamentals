@@ -30,23 +30,28 @@ else if (returnedProducts > grossSales)
     errorMessage = "Returned products cannot exceed gross sales.";
 }
 
+
+
+else if (monthlyTarget <= 0m)
+{
+    isValid = false;
+    errorMessage = "Monthly target must be greater than zero.";
+}
+
+
+
 if (isValid)
 {
-    // ========
 
 
 
 
 
 
+ // ========== CALCULATIONS ==========
 
 
 
-
-
-
-
-== CALCULATIONS ==========
     decimal netSales = grossSales - returnedProducts;
 
     // ========== REPORT ==========
