@@ -77,6 +77,12 @@ if (isValid)
     decimal returnPenalty = returnRate > 10m ? originalCommission * 0.50m : 0m;
     decimal finalCommission = originalCommission - returnPenalty;
 
+    decimal performanceBonus = targetAchievement >= 150m ? basicSalary * 0.10m
+        : targetAchievement >= 120m ? basicSalary * 0.05m
+        : 0m;
+
+    decimal finalMonthlyCompensation = basicSalary + finalCommission + performanceBonus;
+
 
     // ========== REPORT ==========
 
@@ -93,6 +99,8 @@ if (isValid)
     Console.WriteLine($"Original Commission: {originalCommission:F2}");
     Console.WriteLine($"Deduction: {returnPenalty:F2}");
     Console.WriteLine($"Final Commission: {finalCommission:F2}");
+    Console.WriteLine($"Performance Bonus: {performanceBonus:F2}");
+    Console.WriteLine($"Final Monthly Compensation: {finalMonthlyCompensation:F2}");
 }
 else
 {
