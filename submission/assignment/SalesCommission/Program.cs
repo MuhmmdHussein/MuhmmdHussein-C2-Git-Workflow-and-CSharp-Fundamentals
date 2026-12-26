@@ -79,10 +79,7 @@ if (isValid)
 
 
     // ========== REPORT ==========
-    Console.WriteLine(employeeName);
-    Console.WriteLine(netSales);
-}
-else
-{
-    Console.WriteLine(errorMessage);
-}
+
+    Console.WriteLine("===== SALES REPORT =====");
+    Console.WriteLine($"Employee Name: {employeeName}");
+    Console.WriteLine($"Basic Salary: {basicSalary}");
