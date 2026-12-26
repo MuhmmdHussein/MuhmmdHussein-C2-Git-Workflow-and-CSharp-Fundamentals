@@ -1,4 +1,4 @@
-﻿// ========== EMPLOYEE DATA ==========
+// ========== EMPLOYEE DATA ==========
 string employeeName = "Mona Adel";
 decimal basicSalary = 8000m;
 decimal grossSales = 210000m;
@@ -72,6 +72,10 @@ if (isValid)
     }
 
     decimal originalCommission = netSales * commissionRate;
+
+    decimal returnRate = (returnedProducts / grossSales) * 100m;
+    decimal returnPenalty = returnRate > 10m ? originalCommission * 0.50m : 0m;
+    decimal finalCommission = originalCommission - returnPenalty;
 
 
     // ========== REPORT ==========
