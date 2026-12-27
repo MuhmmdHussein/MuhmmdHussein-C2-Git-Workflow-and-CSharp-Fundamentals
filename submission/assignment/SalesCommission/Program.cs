@@ -103,6 +103,11 @@ if (isValid)
     Console.WriteLine($"Final Commission: {finalCommission:F2}");
     Console.WriteLine($"Performance Bonus: {performanceBonus:F2}");
     Console.WriteLine($"Final Monthly Compensation: {finalMonthlyCompensation:F2}");
+    string performanceStatus = targetAchievement >= 150m ? "Excellent"
+        : targetAchievement >= 120m ? "Very Good"
+        : targetAchievement >= 100m ? "Good"
+        : "Needs Improvement";
+    Console.WriteLine($"Performance Status: {performanceStatus}");
 }
 else
 {
